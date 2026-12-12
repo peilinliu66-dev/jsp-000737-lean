@@ -352,3 +352,4 @@ Mathlib.Topology.MetricSpace.Isometry
 Mathlib.Topology.MetricSpace.Lipschitz
 Mathlib.Topology.Order.WithTop
 Mathlib.Topology.UnitInterval
+Mathlib.Analysis.SpecialFunctions.Pow.Asymptotics
