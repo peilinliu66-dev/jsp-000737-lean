@@ -1,4 +1,4 @@
-# Short intervals between divisors
+# Short intervals between divisors and sums of powerful numbers
 
 Peilin Liu · 13 December 2026 · Lean 4.34.1
 
@@ -9,6 +9,7 @@ Peilin Liu · 13 December 2026 · Lean 4.34.1
 * [JSP-000737 / Erdős 886](https://www.erdosproblems.com/886) · [JSP737.lean](JSP737.lean) proves `Erdos886.erdos_886` with a bound depending only on ε. [Verify886.lean](Verify886.lean) expands the interval and checks the axioms.
 * [JSP-000738 / Erdős 887](https://www.erdosproblems.com/887) · [JSP738.lean](JSP738.lean) proves `Erdos887.uniform_bound` for all positive C and n ≥ max(1,C^8), then both formulations `erdos_887.parts.i` and `erdos_887.parts.ii`. [Verify887.lean](Verify887.lean) checks the real interval and the axioms.
 * [JSP-000724 / Erdős 873](https://www.erdosproblems.com/873) · [JSP724.lean](JSP724.lean) proves `Erdos873.uniform` and `Erdos873.erdos_873`. [Verify873.lean](Verify873.lean) expands the count and prints both axiom lists. The direct argument sums increments of a truncated logarithm over a fixed shift. It proves the all-threshold counting assertion from [Corollary 2](https://github.com/peilinliu66-dev/number-theory-notes/blob/1dde1bf6063fa2469b7d0dcd6ddba22127ff6957/JSP-000724.md), with k independent of the sequence.
+* [JSP-000784 / Erdős 943](https://www.erdosproblems.com/943) · [JSP784.lean](JSP784.lean) proves `Erdos943.subpower` and `Erdos943.erdos_943`. [Verify943.lean](Verify943.lean) expands both the ordered representation count and the prime-square condition. This proves the pointwise conclusion in [Corollary 2 of the note](https://github.com/peilinliu66-dev/number-theory-notes/blob/0e04ff68b4b7857485c1eb0e4cf837f4778b5969/JSP-000784.md) by a variant of the argument. In the formal proof, group by the gcd, extract the square of the radical supported away from n, and apply the joint bound to control large residual factors for each gcd. For fixed residual factors, [Roots](JSP784/Roots.lean) and [Count](JSP784/Count.lean) use elementary modular arithmetic. [Tau](JSP784/Tau.lean) deduces a divisor bound from the short-interval result. [Total](JSP784/Total.lean) includes both endpoints because the prime-square predicate holds vacuously at zero.
 
 ## Build
 
@@ -23,11 +24,13 @@ lake build JSP738
 lake env lean Verify887.lean
 lake build JSP724
 lake env lean Verify873.lean
+lake build JSP784
+lake env lean Verify943.lean
 ```
 
 The local axiom checks for the short-interval bound and main theorem returned only `propext`, `Classical.choice` and `Quot.sound`. Mathlib is pinned in [lakefile.toml](lakefile.toml) and [lake-manifest.json](lake-manifest.json).
 
 ## Credits
 
-Peilin Liu developed the application and formalized it with OpenAI Codex. The [joint radical bound](OAI/NumberTheory/Vojta/Unbounded/LinearForms/Bounds.lean) and its dependencies in OAI are from [OpenAI Math](https://github.com/openai/math/tree/0a7d702ba75db81ba09de7600adeefcd637588c1/lean/OAI). The files preserve their original sources. We use Mathlib for the polynomial grid bound and standard results. The target definitions and statements are adapted from [Formal Conjectures](https://github.com/google-deepmind/formal-conjectures/tree/80b5e122847483703fb0590189ef3d101a9f1f76/FormalConjectures/ErdosProblems). The proofs in the JSP files are supplied here. See [LICENSE](LICENSE).
+Peilin Liu developed the application and formalized it with OpenAI Codex. The [joint radical bound](OAI/NumberTheory/Vojta/Unbounded/LinearForms/Bounds.lean) and its dependencies in OAI are from [OpenAI Math](https://github.com/openai/math/tree/0a7d702ba75db81ba09de7600adeefcd637588c1/lean/OAI). The files preserve their original sources. We use Mathlib for the polynomial grid bound and standard results. The indicator, convolution, sumRep, Full and Powerful definitions for 943 follow the FormalConjecturesForMathlib files credited in [Factors](JSP784/Factors.lean) and [Total](JSP784/Total.lean). The target definitions and statements are adapted from [Formal Conjectures](https://github.com/google-deepmind/formal-conjectures/tree/80b5e122847483703fb0590189ef3d101a9f1f76/FormalConjectures/ErdosProblems). The proofs in the JSP files are supplied here. See [LICENSE](LICENSE).
 
