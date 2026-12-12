@@ -1,0 +1,27 @@
+# Short intervals between divisors
+
+Peilin Liu · 13 December 2026 · Lean 4.34.1
+
+[Divisors in intervals of small relative length](https://github.com/peilinliu66-dev/number-theory-notes/blob/dce003841dc79c101c60f68a4664398a731421d0/JSP-000737.md)
+
+[ShortDivisors.short_interval](JSP737/Divisors.lean) gives a single bound for all positive integers n and all positive real X, for every fixed positive δ. It counts divisors in the closed interval from X to X(1 + n^(-δ)). The argument applies the joint radical theorem over the rationals to a tuple of divisor ratios. The product formula bounds the cost of the primes of n just once. The Schwartz–Zippel bound supplies a tuple outside the exceptional hypersurface.
+
+* [JSP-000737 / Erdős 886](https://www.erdosproblems.com/886) · [JSP737.lean](JSP737.lean) proves `Erdos886.erdos_886` with a bound depending only on ε. [Verify886.lean](Verify886.lean) expands the interval and checks the axioms.
+
+## Build
+
+From the root on Linux or WSL with elan installed, run
+
+```bash
+export LEAN_NUM_THREADS=5
+lake exe cache get $(cat mathlib-imports.txt)
+lake build JSP737
+lake env lean Verify886.lean
+```
+
+The local axiom checks for the short-interval bound and main theorem returned only `propext`, `Classical.choice` and `Quot.sound`. Mathlib is pinned in [lakefile.toml](lakefile.toml) and [lake-manifest.json](lake-manifest.json).
+
+## Credits
+
+Peilin Liu developed the application and formalized it with OpenAI Codex. The [joint radical bound](OAI/NumberTheory/Vojta/Unbounded/LinearForms/Bounds.lean) and its dependencies in OAI are from [OpenAI Math](https://github.com/openai/math/tree/0a7d702ba75db81ba09de7600adeefcd637588c1/lean/OAI). The files preserve their original sources. We use Mathlib for the polynomial grid bound and standard results. The target definitions and statements are adapted from [Formal Conjectures](https://github.com/google-deepmind/formal-conjectures/tree/80b5e122847483703fb0590189ef3d101a9f1f76/FormalConjectures/ErdosProblems). The proofs in the JSP files are supplied here. See [LICENSE](LICENSE).
+
