@@ -8,6 +8,7 @@ Peilin Liu · 13 December 2026 · Lean 4.34.1
 
 * [JSP-000737 / Erdős 886](https://www.erdosproblems.com/886) · [JSP737.lean](JSP737.lean) proves `Erdos886.erdos_886` with a bound depending only on ε. [Verify886.lean](Verify886.lean) expands the interval and checks the axioms.
 * [JSP-000738 / Erdős 887](https://www.erdosproblems.com/887) · [JSP738.lean](JSP738.lean) proves `Erdos887.uniform_bound` for all positive C and n ≥ max(1,C^8), then both formulations `erdos_887.parts.i` and `erdos_887.parts.ii`. [Verify887.lean](Verify887.lean) checks the real interval and the axioms.
+* [JSP-000724 / Erdős 873](https://www.erdosproblems.com/873) · [JSP724.lean](JSP724.lean) proves `Erdos873.uniform` and `Erdos873.erdos_873`. [Verify873.lean](Verify873.lean) expands the count and prints both axiom lists. The direct argument sums increments of a truncated logarithm over a fixed shift. It proves the all-threshold counting assertion from [Corollary 2](https://github.com/peilinliu66-dev/number-theory-notes/blob/1dde1bf6063fa2469b7d0dcd6ddba22127ff6957/JSP-000724.md), with k independent of the sequence.
 
 ## Build
 
@@ -20,6 +21,8 @@ lake build JSP737
 lake env lean Verify886.lean
 lake build JSP738
 lake env lean Verify887.lean
+lake build JSP724
+lake env lean Verify873.lean
 ```
 
 The local axiom checks for the short-interval bound and main theorem returned only `propext`, `Classical.choice` and `Quot.sound`. Mathlib is pinned in [lakefile.toml](lakefile.toml) and [lake-manifest.json](lake-manifest.json).
