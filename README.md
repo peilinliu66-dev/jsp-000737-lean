@@ -7,6 +7,7 @@ Peilin Liu · 13 December 2026 · Lean 4.34.1
 [ShortDivisors.short_interval](JSP737/Divisors.lean) gives a single bound for all positive integers n and all positive real X, for every fixed positive δ. It counts divisors in the closed interval from X to X(1 + n^(-δ)). The argument applies the joint radical theorem over the rationals to a tuple of divisor ratios. The product formula bounds the cost of the primes of n just once. The Schwartz–Zippel bound supplies a tuple outside the exceptional hypersurface.
 
 * [JSP-000737 / Erdős 886](https://www.erdosproblems.com/886) · [JSP737.lean](JSP737.lean) proves `Erdos886.erdos_886` with a bound depending only on ε. [Verify886.lean](Verify886.lean) expands the interval and checks the axioms.
+* [JSP-000738 / Erdős 887](https://www.erdosproblems.com/887) · [JSP738.lean](JSP738.lean) proves `Erdos887.uniform_bound` for all positive C and n ≥ max(1,C^8), then both formulations `erdos_887.parts.i` and `erdos_887.parts.ii`. [Verify887.lean](Verify887.lean) checks the real interval and the axioms.
 
 ## Build
 
@@ -17,6 +18,8 @@ export LEAN_NUM_THREADS=5
 lake exe cache get $(cat mathlib-imports.txt)
 lake build JSP737
 lake env lean Verify886.lean
+lake build JSP738
+lake env lean Verify887.lean
 ```
 
 The local axiom checks for the short-interval bound and main theorem returned only `propext`, `Classical.choice` and `Quot.sound`. Mathlib is pinned in [lakefile.toml](lakefile.toml) and [lake-manifest.json](lake-manifest.json).
