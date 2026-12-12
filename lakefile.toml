@@ -24,3 +24,6 @@ name = "JSP784"
 
 [[lean_lib]]
 name = "JSP777"
+
+[[lean_lib]]
+name = "JSP303"
