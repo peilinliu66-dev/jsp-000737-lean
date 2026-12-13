@@ -57,3 +57,19 @@ lake exe cache get $(cat mathlib-imports.txt)
 lake build JSP736
 lake env lean Verify885.lean
 ```
+
+## Erdős 782, both questions
+
+[JSP642.lean](JSP642.lean) uses the same [square rectangle theorem](SquareGrid.lean) to settle both parts of [Erdős 782](https://www.erdosproblems.com/782). The definitions and questions follow [Formal Conjectures](https://github.com/google-deepmind/formal-conjectures/blob/main/FormalConjectures/ErdosProblems/782.lean). See also the [mathematical note](https://github.com/peilinliu66-dev/number-theory-notes/blob/550a62e60cbfd12c7ab0c0f00f410b7700b7febb/JSP-000642.md) for an argument via curves.
+
+1. For each fixed C, color a starting position by the next K step errors in {0,…,C}, where K is the constant from the rectangle theorem. A sufficiently long sequence supplies K starts with the same color. Their starting values and the first K offsets form two sets of K distinct integers whose sums are all squares, a contradiction.
+2. Split 2K nonzero directions into two groups of K. Adding a positive direction increases the maximum subset sum and adding a negative direction decreases the minimum. Each group thus supplies at least K+1 distinct subset sums. Add the base point to the first set. Every cross sum belongs to the cube, again a contradiction. Neither positivity nor uniqueness of subset sums is required.
+
+Peilin Liu developed the proofs with OpenAI Codex. Both parts use the above linear forms argument. For prior work on part (i) see [KitaKen1's separate formalization](https://github.com/KitaKen1/erdos782-square-quasiprogressions). The proofs here do not import or adapt that code.
+
+```bash
+export LEAN_NUM_THREADS=5
+lake exe cache get $(cat mathlib-imports.txt)
+lake build JSP642
+lake env lean Verify782.lean
+```

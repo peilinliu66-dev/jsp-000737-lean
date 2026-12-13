@@ -33,3 +33,6 @@ name = "SquareGrid"
 
 [[lean_lib]]
 name = "JSP736"
+
+[[lean_lib]]
+name = "JSP642"

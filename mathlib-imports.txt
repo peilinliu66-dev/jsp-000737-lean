@@ -356,3 +356,4 @@ Mathlib.Analysis.SpecialFunctions.Pow.Asymptotics
 Mathlib.Algebra.Order.Field.Basic
 Mathlib.Data.Fintype.Sum
 Mathlib.Data.Set.Card
+Mathlib.Combinatorics.Pigeonhole
