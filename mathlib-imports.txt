@@ -353,3 +353,6 @@ Mathlib.Topology.MetricSpace.Lipschitz
 Mathlib.Topology.Order.WithTop
 Mathlib.Topology.UnitInterval
 Mathlib.Analysis.SpecialFunctions.Pow.Asymptotics
+Mathlib.Algebra.Order.Field.Basic
+Mathlib.Data.Fintype.Sum
+Mathlib.Data.Set.Card

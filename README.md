@@ -40,3 +40,20 @@ The local axiom checks for the short-interval bound and main theorem returned on
 
 Peilin Liu developed the application and formalized it with OpenAI Codex. The [joint radical bound](OAI/NumberTheory/Vojta/Unbounded/LinearForms/Bounds.lean) and its dependencies in OAI are from [OpenAI Math](https://github.com/openai/math/tree/0a7d702ba75db81ba09de7600adeefcd637588c1/lean/OAI). The files preserve their original sources. We use Mathlib for the polynomial grid bound and standard results. The indicator, convolution, sumRep, Full and Powerful definitions for 943 follow the FormalConjecturesForMathlib files credited in [Factors](JSP784/Factors.lean) and [Total](JSP784/Total.lean). The target definitions and statements are adapted from [Formal Conjectures](https://github.com/google-deepmind/formal-conjectures/tree/80b5e122847483703fb0590189ef3d101a9f1f76/FormalConjectures/ErdosProblems). The proofs in the JSP files are supplied here. See [LICENSE](LICENSE).
 
+
+## Square sums and Erdős 885
+
+[JSP736.lean](JSP736.lean) proves `Erdos885.erdos_885`, the negation of the [original question](https://www.erdosproblems.com/885). For some absolute K, every set of at least K distinct positive integers has fewer than K common factor differences. The two-integer version in the short prize description has a different answer. The [mathematical note](https://github.com/peilinliu66-dev/number-theory-notes/blob/fdc57710bf96fc8580b889d2f22027fa7c308edb/JSP-000736.md) uses genus-two curves. The formal proof instead applies [the square rectangle theorem](SquareGrid.lean) to the sets of 4N and d², since 4ab + (a − b)² = (a + b)².
+
+In a four-by-four rectangle of nonzero rational squares xᵢⱼ = aᵢ + bⱼ, a column and one entry from each remaining column give seven integral basis coordinates. [Frames](SquareGrid/Frames.lean) also includes transposed bases. At a place v put wᵢⱼ = log max |x|ᵥ − log |xᵢⱼ|ᵥ and write S for the sum of the weights. [Weights](SquareGrid/Weights.lean) and [Select](SquareGrid/Select.lean) show that a basis can collect at least 4S/9 plus the local radical. At a finite place with nonzero radical, every positive weight is at least twice the prime step. A full positive row and a full positive column would force every weight to be positive. [Local](SquareGrid/Local.lean) sums the bound to obtain 64H/9 plus the radical, with H the logarithmic projective height.
+
+[Height](SquareGrid/Height.lean) uses OpenAI's [uniformFormsBound](OAI/NumberTheory/Vojta/Unbounded/LinearForms/Bounds.lean) with coefficient 7 + 1/18. The radical cancels, leaving H bounded off one hypersurface. Northcott gives finitely many ratios there. Multiplying the exceptional equation by the corresponding linear forms gives a nonzero polynomial vanishing on every such rectangle. [Avoid](SquareGrid/Avoid.lean) pulls it back to eight independent summands, includes factors excluding zero sums, and applies Schwartz–Zippel on a product of finite sets. This bounds the smaller side even when zero sums are allowed.
+
+The definitions and question follow [Formal Conjectures, 885](https://github.com/google-deepmind/formal-conjectures/blob/main/FormalConjectures/ErdosProblems/885.lean). The application and proof are by Peilin Liu with the assistance of OpenAI Codex. The upstream credits above apply.
+
+```bash
+export LEAN_NUM_THREADS=5
+lake exe cache get $(cat mathlib-imports.txt)
+lake build JSP736
+lake env lean Verify885.lean
+```
