@@ -357,3 +357,8 @@ Mathlib.Algebra.Order.Field.Basic
 Mathlib.Data.Fintype.Sum
 Mathlib.Data.Set.Card
 Mathlib.Combinatorics.Pigeonhole
+Mathlib.Analysis.Normed.Group.Tannery
+Mathlib.Data.Nat.GCD.BigOperators
+Mathlib.Data.Nat.Nth
+Mathlib.Data.Nat.Squarefree
+Mathlib.NumberTheory.Bertrand

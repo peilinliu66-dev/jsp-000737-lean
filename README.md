@@ -73,3 +73,21 @@ lake exe cache get $(cat mathlib-imports.txt)
 lake build JSP642
 lake env lean Verify782.lean
 ```
+
+## Erdős 145, moments of squarefree gaps
+
+[JSP146.lean](JSP146.lean) proves `Erdos145.erdos_145` for every real exponent α ≥ 0. The sum includes precisely the gaps whose left endpoints satisfy sₙ ≤ x, with x real. The [original question](https://www.erdosproblems.com/145) asks for existence of the limit. This is the single-gap existence conclusion in [Corollary 2 of the mathematical note](https://github.com/peilinliu66-dev/number-theory-notes/blob/061b9de394ecaa1720b819c1e736705a63142a00/JSP-000146.md). The Lean statement does not assert the short-interval, joint-moment or complex-analytic extensions.
+
+* [Basic](JSP146/Basic.lean) enumerates squarefree numbers using Nat.nth and bounds each gap by its left endpoint via Bertrand. [Sieve](JSP146/Sieve.lean) bounds the number of positions covered by small squares.
+* [Blocks](JSP146/Blocks.lean) finds a fixed-length window in each long gap of size d. For every positive integer k and sufficiently large d, at least k positions in that window admit primes p > d/16 with p² dividing the position and (p²)ᵏ ≤ 2X. This uses [Consecutive.upper](JSP777/Upper.lean) for length 64k and the product bound on powerful parts. Distinct gaps give distinct windows.
+* [Tuples](JSP146/Tuples.lean) bounds the number of compatible starts by spacing modulo a product of coprime prime squares. [Tail](JSP146/Tail.lean) sums over offset and prime tuples, giving a frequency bound Cₖ/dᵏ, uniform in X.
+* [Pattern](JSP146/Pattern.lean) approximates each prescribed gap by a periodic finite sieve with a quantified error. [Density](JSP146/Density.lean) proves convergence of its frequency. Grouping the moment by gap size and applying Tannery's theorem with k > α+1 gives the limit, then the floor ratio transfers it to real cutoffs.
+
+Peilin Liu developed the application with OpenAI Codex. The statement and definitions follow [Formal Conjectures, 145](https://github.com/google-deepmind/formal-conjectures/blob/main/FormalConjectures/ErdosProblems/145.lean). The OpenAI Math dependencies for the earlier fixed-block result are credited above.
+
+```bash
+export LEAN_NUM_THREADS=5
+lake exe cache get $(cat mathlib-imports.txt)
+lake build JSP146
+lake env lean Verify145.lean
+```
